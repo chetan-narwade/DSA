@@ -1,30 +1,15 @@
-
 class Solution {
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
-
-        boolean[][] map = new boolean[128][128];
-
-        for (char[] nums : mappings) {
-            map[nums[0]][nums[1]] = true;
-        }
-
-        int left = 0;
-        int right = 0;
-
-        while (left < s.length() && right < sub.length()) {
-
-            if (s.charAt(left) == sub.charAt(right) ||
-                map[sub.charAt(right)][s.charAt(left)]) {
-
-                left++;
-                right++;
+        boolean[][] canBe = new boolean[128][128];
+        for (char[] m : mappings) canBe[m[0]][m[1]] = true;
+        for (int i = 0; i + sub.length() <= s.length(); i++) {
+            boolean ok = true;
+            for (int k = 0; k < sub.length() && ok; k++) {
+                char a = sub.charAt(k), b = s.charAt(i + k);
+                if (a != b && !canBe[a][b]) ok = false;
             }
-            else {
-                left = left - right + 1;
-                right = 0;
-            }
+            if (ok) return true;
         }
-
-        return right == sub.length();
+        return false;
     }
 }
