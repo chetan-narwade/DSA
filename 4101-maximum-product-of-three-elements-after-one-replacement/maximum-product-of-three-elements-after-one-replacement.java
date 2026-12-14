@@ -1,18 +1,15 @@
-import java.util.Arrays;
-
 class Solution {
     public long maxProduct(int[] nums) {
-        Arrays.sort(nums);
-        int n = nums.length;
-
-        long largestPairMagnitude = Math.max(
-            Math.abs((long) nums[0] * nums[1]),
-            Math.max(
-                Math.abs((long) nums[0] * nums[n - 1]),
-                Math.abs((long) nums[n - 2] * nums[n - 1])
-            )
-        );
-
-        return largestPairMagnitude * 100_000L;
+        long a = 0, b = 0;  // the largest and the second largest |x|
+        for (int x : nums) {
+            x = Math.abs(x);
+            if (x > a) {
+                b = a;
+                a = x;
+            } else if (x > b) {
+                b = x;
+            }
+        }
+        return a * b * 100_000;
     }
 }
