@@ -1,37 +1,56 @@
 class Solution {
     public int longestArithmetic(int[] nums) {
         int n = nums.length;
-        int result = 3; 
 
+        if (n <= 2)
+            return n;
+
+        int result = 2;
         int len = 2;
+
         for (int i = 2; i < n; i++) {
-            if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2])
+            if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
                 len++;
-            else
+            } else {
                 len = 2;
-            result = Math.max(result, Math.min(n, len + 1));
+            }
+
+            result = Math.max(result, len);
         }
 
-        for (int i = 1; i + 1 < n; i++) {
-            int gap = nums[i + 1] - nums[i - 1];
-            if (gap % 2 != 0)
+        result = Math.min(n, result + 1);
+        if (result == n)
+            return n;
+
+        for (int i = 1; i < n - 1; i++) {
+
+            int diff = nums[i + 1] - nums[i - 1];
+
+            if (diff % 2 != 0)
                 continue;
 
-            int d = gap / 2;
-            if (nums[i] - nums[i - 1] == d)
-                continue;
+            int newDiff = diff / 2;
 
-            int left = 1;
-            for (int j = i - 1; j >= 1 && nums[j] - nums[j - 1] == d; j--)
-                left++;
+            int l = 1;
+            int r = 1;
 
-            int right = 1;
-            for (int j = i + 1; j + 1 < n && nums[j + 1] - nums[j] == d; j++)
+            int left = i - 1;
+
+            while (left > 0 && nums[left] - nums[left - 1] == newDiff) {
+                l++;
+                left--;
+            }
+
+            int right = i + 1;
+
+            while (right < n - 1 && nums[right + 1] - nums[right] == newDiff) {
+                r++;
                 right++;
+            }
 
-            result = Math.max(result, left + 1 + right);
+            result = Math.max(result, l + 1 + r);
         }
 
-        return result;
+        return Math.min(n, result);
     }
 }
